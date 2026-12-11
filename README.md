@@ -22,7 +22,7 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 - Migración `supabase/migracion_seguridad.sql` aplicada. Se puede volver a ejecutar sin problema (SQL Editor → Run).
 - Administración: la cuenta de Daniel está en la tabla `admins`. Para añadir a otra persona: `insert into public.admins (user_id) select id from auth.users where email = 'EMAIL';`
 - **Acceso solo por invitación**: lo garantiza el trigger `comprobar_invitacion`, que rechaza cualquier email que no esté en la tabla `invitaciones`. Por eso el registro de Supabase debe seguir **activado**: así es como entra un invitado la primera vez.
-- Pendiente: el plan gratuito de Supabase solo envía unos 2 emails por hora y no deja traducir las plantillas. Configura un SMTP propio (Authentication → Emails → SMTP; por ejemplo Brevo o Resend con tu dominio) y luego traduce las plantillas *Magic Link* y *Confirm signup*.
+- Emails: SMTP de Brevo (`smtp-relay.brevo.com`, puerto 587). Plantillas en español en `supabase/plantillas-email/`.
 - En el plan gratuito, el proyecto **se pausa tras 7 días sin actividad**. Si la web deja de mostrar profesionales, entra en Supabase y pulsa *Restore project*.
 
 ## Web (Cloudflare)
