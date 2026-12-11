@@ -25,11 +25,11 @@ function human(err) {
   return m;
 }
 
-/* ---------- Acceso (solo invitados: no se crean cuentas nuevas desde aquí) ---------- */
+/* ---------- Acceso (solo invitados: la base de datos rechaza emails que no están en "invitaciones") ---------- */
 $('#lf').addEventListener('submit', async e => {
   e.preventDefault();
   const b = e.submitter; b.disabled = true;
-  const {error} = await db.auth.signInWithOtp({email: $('#em').value.trim(), options: {shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname}});
+  const {error} = await db.auth.signInWithOtp({email: $('#em').value.trim(), options: {emailRedirectTo: location.origin + location.pathname}});
   // Mismo mensaje exista o no el email, para no revelar quién es miembro.
   $('#lm').textContent = error && error.status === 429
     ? 'Has pedido demasiados enlaces. Espera unos minutos e inténtalo de nuevo.'

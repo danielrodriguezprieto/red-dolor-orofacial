@@ -8,7 +8,8 @@ async function init() {
   const {data: admin} = session ? await db.rpc('es_admin') : {data: false};
   if (!admin) return $('#no').classList.remove('hide');
   $('#ok').classList.remove('hide');
-  await load();
+  $('#panelurl').textContent = location.origin + '/panel.html';
+  await Promise.all([load(), loadInv()]);
 }
 async function load() {
   const {data, error} = await db.from('v_admin_profesionales').select('*').order('creado_en', {ascending: false});
@@ -40,3 +41,23 @@ $('#tb').addEventListener('click', async e => {
 $('#fe').addEventListener('change', draw);
 $('#fq').addEventListener('input', draw);
 init();
+
+/* ---------- Invitaciones ---------- */
+async function loadInv() {
+  const {data, error} = await db.from('invitaciones').select('*').order('creada_en', {ascending: false});
+  if (error) return;
+  $('#invlist').innerHTML = data.map(i => `<div class="inv"><span><b>${esc(i.nombre || '')}</b> · ${esc(i.email)} <span class="note">${i.usada ? '✓ ya ha entrado' : 'pendiente de entrar · ' + fecha(i.creada_en)}</span></span>${i.usada ? '' : `<button class="link" data-del="${esc(i.id)}">Anular</button>`}</div>`).join('') || '<p class="note">No hay invitaciones.</p>';
+}
+$('#inv').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#in_e').value.trim().toLowerCase();
+  const {error} = await db.from('invitaciones').insert({nombre: $('#in_n').value.trim(), email});
+  if (error) return alert(/duplicate|unique/i.test(error.message) ? 'Ese email ya está invitado.' : 'Error: ' + error.message);
+  e.target.reset(); loadInv();
+});
+$('#invlist').addEventListener('click', async e => {
+  const id = e.target.dataset.del; if (!id || !confirm('¿Anular esta invitación?')) return;
+  const {error} = await db.from('invitaciones').delete().eq('id', id);
+  if (error) return alert('Error: ' + error.message);
+  loadInv();
+});

@@ -18,7 +18,8 @@ th{font-weight:600;color:var(--mute)}
 .acts button{margin:0 4px 4px 0;padding:4px 10px;font-size:.85rem}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .bar select,.bar input{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
-ol li{margin:4px 0}
+.inv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
+.link{background:none;border:0;color:var(--pri);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -31,12 +32,13 @@ ol li{margin:4px 0}
   <div id="ok" class="hide">
     <section>
       <h2>Invitar a un profesional</h2>
-      <ol>
-        <li>Abre <a href="https://supabase.com/dashboard/project/axsfjjhszjgjzlhesdti/auth/users" target="_blank" rel="noopener">Supabase → Authentication → Users</a>.</li>
-        <li>Pulsa <b>Add user → Send invitation</b> y escribe su email.</li>
-        <li>Recibirá un enlace para entrar en el área de profesionales y rellenar su ficha.</li>
-        <li>Cuando aparezca aquí como <b>pendiente</b>, comprueba su nº de colegiado en la ventanilla única de su colegio y pulsa <b>Verificar</b>.</li>
-      </ol>
+      <form id="inv" class="bar">
+        <input id="in_n" placeholder="Nombre" required maxlength="80" aria-label="Nombre">
+        <input id="in_e" type="email" placeholder="Email" required maxlength="120" aria-label="Email">
+        <button class="btn fill">Añadir invitación</button>
+      </form>
+      <p class="note">Después, envíale la dirección <b id="panelurl"></b> y dile que entre con ese email: recibirá un enlace de acceso. Solo pueden entrar los emails de esta lista.</p>
+      <div id="invlist"></div>
     </section>
     <section>
       <h2>Profesionales</h2>
@@ -44,6 +46,7 @@ ol li{margin:4px 0}
         <select id="fe" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>pendiente</option><option>verificado</option><option>rechazado</option><option>baja</option></select>
         <input id="fq" type="search" placeholder="Buscar nombre, email o colegio" aria-label="Buscar">
       </div>
+      <p class="note">Antes de verificar, comprueba el nº de colegiado en la ventanilla única de su colegio.</p>
       <p id="cnt" class="note" aria-live="polite"></p>
       <div style="overflow:auto"><table><thead><tr><th>Profesional</th><th>Colegiación</th><th>Estado</th><th>Consentimientos</th><th>Acciones</th></tr></thead><tbody id="tb"></tbody></table></div>
     </section>

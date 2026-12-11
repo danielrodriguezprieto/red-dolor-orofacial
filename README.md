@@ -14,36 +14,28 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 | `public/js/` | JavaScript de cada página (`config.js` es común) |
 | `public/vendor/`, `public/fonts/` | Leaflet, supabase-js y fuentes alojadas en la propia web (sin CDN ni Google Fonts) |
 | `public/_headers` | Cabeceras de seguridad (CSP, etc.) para Cloudflare |
-| `supabase/schema.sql` | Tablas, seguridad (RLS), vistas públicas y almacenamiento de fotos |
+| `supabase/migracion_seguridad.sql` | Seguridad (permisos, RLS), vistas públicas, zona interna y administración. **Ya aplicada** en el proyecto (dic. 2026) |
 | `supabase/revisar.sql` | Consulta para revisar la seguridad actual de la base de datos |
 | `wrangler.jsonc` | Despliegue en Cloudflare (sirve la carpeta `public/`) |
 
-## Puesta en marcha (una sola vez)
+## Estado de Supabase (aplicado en diciembre de 2026)
+- Migración `supabase/migracion_seguridad.sql` aplicada. Se puede volver a ejecutar sin problema (SQL Editor → Run).
+- Administración: la cuenta de Daniel está en la tabla `admins`. Para añadir a otra persona: `insert into public.admins (user_id) select id from auth.users where email = 'EMAIL';`
+- **Acceso solo por invitación**: lo garantiza el trigger `comprobar_invitacion`, que rechaza cualquier email que no esté en la tabla `invitaciones`. Por eso el registro de Supabase debe seguir **activado**: así es como entra un invitado la primera vez.
+- Pendiente: el plan gratuito de Supabase solo envía unos 2 emails por hora y no deja traducir las plantillas. Configura un SMTP propio (Authentication → Emails → SMTP; por ejemplo Brevo o Resend con tu dominio) y luego traduce las plantillas *Magic Link* y *Confirm signup*.
+- En el plan gratuito, el proyecto **se pausa tras 7 días sin actividad**. Si la web deja de mostrar profesionales, entra en Supabase y pulsa *Restore project*.
 
-### 1. Base de datos (Supabase)
-1. Haz una copia de seguridad si ya tienes datos (Database → Backups).
-2. SQL Editor → pega `supabase/schema.sql` → **Run**. Puedes volver a ejecutarlo sin problema.
-3. Hazte administrador. Busca tu id en Authentication → Users y ejecuta:
-   ```sql
-   insert into public.admins (user_id) values ('TU-UUID');
-   ```
-
-### 2. Acceso solo por invitación (Supabase → Authentication)
-- **Sign In / Providers → desactiva "Allow new users to sign up"**. Imprescindible: sin esto, cualquiera podría crearse una cuenta.
-- **URL Configuration**: en *Site URL* pon `https://TU-DOMINIO/panel.html` y añade la misma URL en *Redirect URLs*.
-- **Emails**: traduce al español las plantillas *Invite user* y *Magic Link*. Para producción, configura tu propio SMTP: el de Supabase tiene un límite muy bajo de envíos por hora.
-
-### 3. Web (Cloudflare)
+## Web (Cloudflare)
 - `wrangler.jsonc` está en la raíz del repositorio. Si tu proyecto de Cloudflare tenía como directorio raíz `public/`, cámbialo a `/`.
 - Si usas un dominio propio, no hace falta cambiar nada en `_headers`.
 
-### 4. Textos pendientes
+## Textos pendientes
 - Datos del titular en las páginas legales (resaltados en amarillo).
 - `CONTACTO` en `public/js/config.js`.
 
 ## Día a día
 
-**Invitar a alguien:** Supabase → Authentication → Users → *Add user → Send invitation*. Al aceptar la invitación, se le crea automáticamente una ficha en estado `pendiente`.
+**Invitar a alguien:** en `admin.html`, añade su nombre y email. Después, envíale la dirección de `panel.html`: entra con ese email, recibe un enlace y se le crea automáticamente una ficha en estado `pendiente`.
 
 **Verificar:** entra en `admin.html`, comprueba el nº de colegiado en la ventanilla única de su colegio y pulsa *Verificar*.
 
@@ -52,9 +44,10 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 **Si cambias la política de privacidad:** sube `VERSION` en `public/js/panel.js` y la versión al pie de `privacidad.html`.
 
 ## Seguridad: qué garantiza la base de datos
-Se ha probado con PostgreSQL 16:
+Se ha probado con PostgreSQL 16 en una réplica y después se ha comprobado en el proyecto real:
 - Un profesional solo puede leer y modificar sus propios datos. No puede cambiar su estado de verificación.
-- Los visitantes anónimos solo pueden leer las vistas públicas y los catálogos.
+- Los visitantes anónimos solo pueden **leer** las vistas públicas y los catálogos. Antes podían modificar fichas publicadas a través de la vista: ya está corregido.
+- Solo la administración ve y gestiona las invitaciones.
 - La zona interna (`v_miembros`) solo devuelve datos a miembros activos.
 - Los consentimientos no se pueden borrar ni «des-revocar», para que quede constancia.
-- Las fotos solo se pueden subir a la propia carpeta, con un máximo de 1 MB y solo en JPG, PNG o WebP. `foto_url` solo admite fotos del propio almacenamiento.
+- Las fotos solo se pueden subir a la propia carpeta, con un máximo de 1 MB y solo en JPG, PNG o WebP. Ya no se puede listar las fotos de otros. `foto_url` solo admite fotos del propio almacenamiento.
