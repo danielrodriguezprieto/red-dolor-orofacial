@@ -29,8 +29,8 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 - `wrangler.jsonc` está en la raíz del repositorio. Si tu proyecto de Cloudflare tenía como directorio raíz `public/`, cámbialo a `/`.
 - Si usas un dominio propio, no hace falta cambiar nada en `_headers`.
 
-## Textos pendientes
-- Datos del titular en las páginas legales (resaltados en amarillo).
+## Páginas legales
+- Sin NIF ni domicilio por decisión del titular. Si la red empieza a cobrar cuotas o a tener actividad económica, la LSSI (art. 10) obliga a añadirlos en `aviso-legal.html`.
 
 ## Día a día
 
