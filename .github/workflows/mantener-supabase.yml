@@ -1,0 +1,16 @@
+# Consulta el directorio público cada 3 días para que el proyecto gratuito
+# de Supabase no se pause por inactividad (lo pausa tras 7 días sin uso).
+name: Mantener Supabase activo
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar el directorio público
+        run: |
+          curl -fsS "https://axsfjjhszjgjzlhesdti.supabase.co/rest/v1/v_profesionales_publico?select=id&limit=1" \
+            -H "apikey: sb_publishable_7PjIuZRkaf8DTyQbWQ-HYA_ic983WxT" > /dev/null
+          echo "Supabase responde correctamente"

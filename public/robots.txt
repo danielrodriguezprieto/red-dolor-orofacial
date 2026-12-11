@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /panel.html
+Disallow: /admin.html
+Sitemap: https://red-dolor-orofacial.danirguezp47.workers.dev/sitemap.xml
