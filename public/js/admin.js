@@ -9,7 +9,7 @@ async function init() {
   if (!admin) return $('#no').classList.remove('hide');
   $('#ok').classList.remove('hide');
   $('#panelurl').textContent = location.origin + '/panel.html';
-  await Promise.all([load(), loadInv()]);
+  await Promise.all([load(), loadInv(), loadSol()]);
 }
 async function load() {
   const {data, error} = await db.from('v_admin_profesionales').select('*').order('creado_en', {ascending: false});
@@ -60,4 +60,39 @@ $('#invlist').addEventListener('click', async e => {
   const {error} = await db.from('invitaciones').delete().eq('id', id);
   if (error) return alert('Error: ' + error.message);
   loadInv();
+});
+
+/* ---------- Solicitudes ---------- */
+let sols = [];
+async function loadSol() {
+  const {data, error} = await db.from('solicitudes').select('*').order('creada_en', {ascending: false});
+  if (error) return;
+  sols = data; drawSol();
+}
+function drawSol() {
+  const todas = $('#soltodas').checked, r = sols.filter(x => todas || x.estado === 'nueva');
+  const n = sols.filter(x => x.estado === 'nueva').length;
+  $('#solcnt').textContent = n ? `· ${n} nueva${n > 1 ? 's' : ''}` : '';
+  $('#sollist').innerHTML = r.map(x => `<div class="sol">
+    <b>${esc(x.nombre)}</b> · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · ${esc(x.ciudad)}${x.num_colegiado ? ' · Col. ' + esc(x.num_colegiado) : ''}
+    <span class="note">· ${fecha(x.creada_en)} · ${esc(x.estado)}</span>
+    <p>${esc(x.formacion)}</p>
+    <div class="acts">${x.estado === 'nueva' ? `<button class="btn fill" data-sol="${esc(x.id)}" data-a="invitar">Invitar</button><button class="btn" data-sol="${esc(x.id)}" data-a="descartar">Descartar</button>` : ''}<button class="btn" data-sol="${esc(x.id)}" data-a="borrar">Borrar</button></div></div>`).join('')
+    || `<p class="note">${todas ? 'No hay solicitudes.' : 'No hay solicitudes nuevas.'}</p>`;
+}
+$('#soltodas').addEventListener('change', drawSol);
+$('#sollist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sol]'); if (!b) return;
+  const x = sols.find(s => s.id === b.dataset.sol), a = b.dataset.a;
+  if (a === 'borrar' && !confirm(`¿Borrar definitivamente la solicitud de ${x.nombre}?`)) return;
+  let error;
+  if (a === 'invitar') {
+    ({error} = await db.from('invitaciones').insert({nombre: x.nombre, email: x.email}));
+    if (error && !/duplicate|unique/i.test(error.message)) return alert('Error: ' + error.message);
+    ({error} = await db.from('solicitudes').update({estado: 'invitada'}).eq('id', x.id));
+  } else if (a === 'descartar') ({error} = await db.from('solicitudes').update({estado: 'descartada'}).eq('id', x.id));
+  else ({error} = await db.from('solicitudes').delete().eq('id', x.id));
+  if (error) return alert('Error: ' + error.message);
+  if (a === 'invitar') alert(`${x.nombre} ya está en la lista de invitados. Escríbele para que entre en el panel con ${x.email}.`);
+  await Promise.all([loadSol(), loadInv()]);
 });

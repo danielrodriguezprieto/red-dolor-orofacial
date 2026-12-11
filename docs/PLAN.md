@@ -6,7 +6,7 @@
 - Administración: invitar, verificar, rechazar, dar de baja.
 - Seguridad de Supabase revisada y corregida (diciembre 2026).
 - Guía para pacientes basada en la evidencia; páginas legales.
-- Página «Para fisioterapeutas» con solicitud de invitación.
+- Página «Para fisioterapeutas» con formulario de solicitud (tabla `solicitudes`, se gestionan en admin.html).
 - Aviso automático para que Supabase no se pause (GitHub Actions, cada 3 días).
 
 ## 🔜 Pendiente (titular)

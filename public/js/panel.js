@@ -1,6 +1,6 @@
 // Área de profesionales. Toda la seguridad la imponen las políticas RLS de Supabase;
 // este código solo puede leer y modificar los datos del profesional que ha iniciado sesión.
-const VERSION = 'v1-2026-10';
+const VERSION = 'v2-2026-12';
 const PROV = ['Álava','Albacete','Alicante','Almería','Asturias','Ávila','Badajoz','Baleares','Barcelona','Burgos','Cáceres','Cádiz','Cantabria','Castellón','Ceuta','Ciudad Real','Córdoba','A Coruña','Cuenca','Girona','Granada','Guadalajara','Guipúzcoa','Huelva','Huesca','Jaén','León','Lleida','Lugo','Madrid','Málaga','Melilla','Murcia','Navarra','Ourense','Palencia','Las Palmas','Pontevedra','La Rioja','Salamanca','Santa Cruz de Tenerife','Segovia','Sevilla','Soria','Tarragona','Teruel','Toledo','Valencia','Valladolid','Vizcaya','Zamora','Zaragoza'];
 const COLEGIOS = ['Andalucía','Aragón','Asturias','Illes Balears','Canarias','Cantabria','Castilla-La Mancha','Castilla y León','Catalunya','Comunidad Valenciana','Extremadura','Galicia','La Rioja','Comunidad de Madrid','Región de Murcia','Navarra','País Vasco'].map(x => 'Colegio de Fisioterapeutas de ' + x);
 const IDI = ['Español','Inglés','Francés','Alemán','Italiano','Portugués','Catalán','Euskera','Gallego'];
