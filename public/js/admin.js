@@ -1,0 +1,42 @@
+// Administración. La vista v_admin_profesionales y la función cambiar_estado
+// solo funcionan si tu usuario está en la tabla "admins" (lo comprueba la base de datos).
+let rows = [];
+const fecha = d => d ? new Date(d).toLocaleDateString('es-ES') : '';
+
+async function init() {
+  const {data: {session}} = await db.auth.getSession();
+  const {data: admin} = session ? await db.rpc('es_admin') : {data: false};
+  if (!admin) return $('#no').classList.remove('hide');
+  $('#ok').classList.remove('hide');
+  await load();
+}
+async function load() {
+  const {data, error} = await db.from('v_admin_profesionales').select('*').order('creado_en', {ascending: false});
+  if (error) return alert('Error: ' + error.message);
+  rows = data; draw();
+}
+function draw() {
+  const e = $('#fe').value, q = norm($('#fq').value);
+  const r = rows.filter(x => (!e || x.estado === e) && (!q || norm([x.nombre, x.apellidos, x.email, x.colegio, x.num_colegiado, x.ciudades].join(' ')).includes(q)));
+  $('#cnt').textContent = `${r.length} de ${rows.length} · ${rows.filter(x => x.estado === 'pendiente').length} pendientes`;
+  const yes = (b, t) => b ? `<div>✓ ${t}</div>` : `<div class="note">✗ ${t}</div>`;
+  $('#tb').innerHTML = r.map(x => `<tr>
+    <td><b>${esc(x.nombre || '(sin nombre)')} ${esc(x.apellidos)}</b><br><span class="note">${esc(x.email)}<br>${esc(x.ciudades || '')}</span></td>
+    <td>${esc(x.num_colegiado) || '<span class="note">sin nº</span>'}<br><span class="note">${esc(x.colegio)}</span></td>
+    <td><span class="est ${esc(x.estado)}">${esc(x.estado)}</span><br><span class="note">${x.verificado_en ? 'desde ' + fecha(x.verificado_en) : 'alta ' + fecha(x.creado_en)}</span>${x.notas_admin ? `<div class="note">${esc(x.notas_admin)}</div>` : ''}</td>
+    <td>${yes(x.acepta_privacidad, 'Privacidad')}${yes(x.en_directorio, 'Directorio')}${yes(x.en_zona_interna, 'Zona interna')}</td>
+    <td class="acts">${['verificado', 'rechazado', 'baja', 'pendiente'].filter(s => s !== x.estado).map(s => `<button class="btn" data-id="${esc(x.id)}" data-s="${s}">${{verificado: 'Verificar', rechazado: 'Rechazar', baja: 'Dar de baja', pendiente: 'Volver a pendiente'}[s]}</button>`).join('')}</td></tr>`).join('');
+}
+$('#tb').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const x = rows.find(r => r.id === b.dataset.id);
+  if (b.dataset.s === 'verificado' && !x.num_colegiado) return alert('No ha indicado su nº de colegiado todavía.');
+  const nota = prompt(`¿${b.textContent} a ${x.nombre} ${x.apellidos}? Nota interna opcional:`, '');
+  if (nota === null) return;
+  const {error} = await db.rpc('cambiar_estado', {p: x.id, nuevo: b.dataset.s, nota: nota.trim() || null});
+  if (error) return alert('Error: ' + error.message);
+  await load();
+});
+$('#fe').addEventListener('change', draw);
+$('#fq').addEventListener('input', draw);
+init();

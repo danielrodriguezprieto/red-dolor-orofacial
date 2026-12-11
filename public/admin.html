@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administración · Red de Profesionales Especialistas en Dolor Orofacial</title>
+<link rel="stylesheet" href="css/base.css">
+<style>
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+h2{font-size:1.25rem;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.est{display:inline-block;padding:1px 8px;border-radius:6px;font-size:.8rem;background:var(--tint)}
+.est.pendiente{background:var(--warn)}.est.rechazado,.est.baja{background:#f3dede}
+.acts button{margin:0 4px 4px 0;padding:4px 10px;font-size:.85rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar select,.bar input{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+ol li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><b>Red de Profesionales Especialistas en Dolor Orofacial</b><span>Administración</span></a>
+  <nav aria-label="Principal"><a href="./">Directorio</a><a href="panel.html">Mi perfil</a></nav>
+</header>
+<main>
+  <section id="no" class="hide"><h2>Acceso restringido</h2><p>Esta página es solo para la administración de la red. <a href="panel.html">Entra primero desde el área de profesionales</a>.</p></section>
+  <div id="ok" class="hide">
+    <section>
+      <h2>Invitar a un profesional</h2>
+      <ol>
+        <li>Abre <a href="https://supabase.com/dashboard/project/axsfjjhszjgjzlhesdti/auth/users" target="_blank" rel="noopener">Supabase → Authentication → Users</a>.</li>
+        <li>Pulsa <b>Add user → Send invitation</b> y escribe su email.</li>
+        <li>Recibirá un enlace para entrar en el área de profesionales y rellenar su ficha.</li>
+        <li>Cuando aparezca aquí como <b>pendiente</b>, comprueba su nº de colegiado en la ventanilla única de su colegio y pulsa <b>Verificar</b>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Profesionales</h2>
+      <div class="bar">
+        <select id="fe" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>pendiente</option><option>verificado</option><option>rechazado</option><option>baja</option></select>
+        <input id="fq" type="search" placeholder="Buscar nombre, email o colegio" aria-label="Buscar">
+      </div>
+      <p id="cnt" class="note" aria-live="polite"></p>
+      <div style="overflow:auto"><table><thead><tr><th>Profesional</th><th>Colegiación</th><th>Estado</th><th>Consentimientos</th><th>Acciones</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
