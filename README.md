@@ -40,7 +40,6 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 ### 4. Textos pendientes
 - Datos del titular en las páginas legales (resaltados en amarillo).
 - `CONTACTO` en `public/js/config.js`.
-- Región de tu proyecto Supabase en `privacidad.html` (Settings → General).
 
 ## Día a día
 
