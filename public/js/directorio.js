@@ -22,18 +22,17 @@ async function init() {
   const [p, c, pa, he] = await Promise.all([
     db.from('v_profesionales_publico').select('*'),
     db.from('v_centros_publico').select('*'),
-    db.from('patologias').select('nombre').order('nombre'),
+    db.from('patologias').select('nombre').order('nombre', {ascending: true}),
     db.from('herramientas').select('nombre').order('nombre')
   ]);
   if (p.error || c.error) { $('#list').innerHTML = '<div class="empty">No se ha podido cargar el directorio. Inténtalo de nuevo en unos minutos.</div>'; return; }
   // Orden aleatorio: nadie aparece siempre primero.
   S.profs = shuffle(p.data);
   c.data.forEach(x => (S.cen[x.profesional_id] ||= []).push(x));
-  // Solo mostramos filtros que tengan al menos un profesional.
+  // Patologías y herramientas: se muestran todas las del catálogo, aunque aún nadie las tenga.
   const used = f => new Set(S.profs.flatMap(x => x[f] || []));
-  const up = used('patologias'), uh = used('herramientas');
-  labels.pat = (pa.data || []).filter(x => up.has(x.nombre)).map(x => [x.nombre, x.nombre]);
-  labels.her = (he.data || []).filter(x => uh.has(x.nombre)).map(x => [x.nombre, x.nombre]);
+  labels.pat = (pa.data || []).map(x => [x.nombre, x.nombre]);
+  labels.her = (he.data || []).map(x => [x.nombre, x.nombre]);
   labels.idi = [...used('idiomas')].sort((a, b) => a.localeCompare(b, 'es')).map(x => [x, x]);
   GROUPS.forEach(g => { if (g.opts) labels[g.k] = g.opts; });
   buildFilters(); render();
