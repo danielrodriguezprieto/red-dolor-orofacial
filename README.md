@@ -14,6 +14,7 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 | `public/js/` | JavaScript de cada página (`config.js` es común) |
 | `public/vendor/`, `public/fonts/` | Leaflet, supabase-js y fuentes alojadas en la propia web (sin CDN ni Google Fonts) |
 | `public/_headers` | Cabeceras de seguridad (CSP, etc.) para Cloudflare |
+| `supabase/migracion_solicitudes.sql` | Formulario «Solicitar invitación»: cualquiera envía, solo la administración lee. **Ya aplicada** |
 | `supabase/migracion_seguridad.sql` | Seguridad (permisos, RLS), vistas públicas, zona interna y administración. **Ya aplicada** en el proyecto (dic. 2026) |
 | `supabase/revisar.sql` | Consulta para revisar la seguridad actual de la base de datos |
 | `wrangler.jsonc` | Despliegue en Cloudflare (sirve la carpeta `public/`) |

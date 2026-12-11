@@ -7,6 +7,15 @@
 <meta name="description" content="Red de fisioterapeutas especializados en dolor orofacial en España. Qué ofrece, a quién busca y cómo se entra (por invitación).">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/base.css">
+<style>
+#sol label{display:block;font-size:.92rem;font-weight:500;margin:10px 0 0}
+#sol input:not([type=checkbox]),#sol textarea{width:100%;padding:9px 11px;margin-top:3px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+#sol textarea{min-height:110px}
+#sol .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}
+#sol .ck{font-weight:400;margin-top:14px}
+#sol .trampa{position:absolute;left:-9999px}
+#solmsg.ok{color:var(--pri-d);font-weight:600}#solmsg.err{color:#8a2b2b}
+</style>
 </head>
 <body>
 <a class="skip" href="#c">Saltar al contenido</a>
@@ -38,12 +47,30 @@
   <h2>Cómo se entra</h2>
   <p>La red funciona <b>por invitación</b>, para mantener un nivel homogéneo y de confianza entre los miembros.</p>
   <ol>
-    <li>Escríbenos a <a data-contacto="texto" href="#">nuestro email de contacto</a> y cuéntanos tu formación y experiencia en dolor orofacial.</li>
-    <li>Si encajas, añadimos tu email a la lista de invitados.</li>
-    <li>Entras en el <a href="panel.html">área de profesionales</a> con ese email, completas tu ficha y tu nº de colegiado.</li>
+    <li>Rellena el formulario con tu formación y experiencia en dolor orofacial.</li>
+    <li>Si encajas, te avisamos y añadimos tu email a la lista de invitados.</li>
+    <li>Entras en el <a href="panel.html">área de profesionales</a> con ese email y completas tu ficha y tu nº de colegiado.</li>
     <li>Verificamos tu colegiación y tu ficha aparece en el directorio.</li>
   </ol>
-  <p><a class="btn fill" data-contacto href="#">Solicitar invitación</a></p>
+
+  <h2 id="solicitar">Solicitar invitación</h2>
+  <form id="sol" class="box" novalidate>
+    <div class="row">
+      <label>Nombre y apellidos *<input name="nombre" required minlength="2" maxlength="120" autocomplete="name"></label>
+      <label>Email *<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label>Ciudad donde atiendes *<input name="ciudad" required minlength="2" maxlength="80"></label>
+      <label>Nº de colegiado (opcional)<input name="num_colegiado" maxlength="40"></label>
+    </div>
+    <label>Tu formación y experiencia en dolor orofacial *<textarea name="formacion" required minlength="10" maxlength="1500" placeholder="Cursos, máster, años tratando pacientes de ATM, bruxismo, cefaleas…"></textarea></label>
+    <!-- Campo trampa para bots: las personas no lo ven -->
+    <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+    <label class="ck"><input type="checkbox" name="acepta" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que se usen estos datos para valorar mi solicitud. *</label>
+    <p><button class="btn fill" id="solbtn">Enviar solicitud</button></p>
+    <p id="solmsg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note">¿Prefieres escribirnos? <a data-contacto="texto" href="#">Email de contacto</a>.</p>
   <p class="note">Próximamente la red se abrirá también a odontólogos especializados en dolor orofacial.</p>
 </main>
 <footer class="foot">© Red de Profesionales Especialistas en Dolor Orofacial
@@ -51,5 +78,6 @@
 <script src="vendor/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/contacto.js"></script>
+<script src="js/solicitud.js"></script>
 </body>
 </html>
