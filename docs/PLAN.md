@@ -10,7 +10,7 @@
 - Aviso automático para que Supabase no se pause (GitHub Actions, cada 3 días).
 
 ## 🔜 Pendiente (titular)
-- [ ] Brevo como SMTP en Supabase y plantillas en español (`supabase/plantillas-email/`).
+- [x] Brevo como SMTP en Supabase y plantillas en español.
 - [ ] Revisar tu ficha: presentación, patologías, foto, centro.
 - [ ] Invitar a los primeros 5–10 fisioterapeutas de confianza (`docs/mensaje-invitacion.md`).
 - [ ] Comprar un dominio propio y conectarlo en Cloudflare (luego actualizar Supabase, `sitemap.xml`, `robots.txt` y Brevo).
