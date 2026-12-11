@@ -93,6 +93,6 @@ $('#sollist').addEventListener('click', async e => {
   } else if (a === 'descartar') ({error} = await db.from('solicitudes').update({estado: 'descartada'}).eq('id', x.id));
   else ({error} = await db.from('solicitudes').delete().eq('id', x.id));
   if (error) return alert('Error: ' + error.message);
-  if (a === 'invitar') alert(`${x.nombre} ya está en la lista de invitados. Escríbele para que entre en el panel con ${x.email}.`);
+  if (a === 'invitar') alert(`${x.nombre} ya está invitado/a. Le hemos enviado un email con las instrucciones para entrar.`);
   await Promise.all([loadSol(), loadInv()]);
 });
