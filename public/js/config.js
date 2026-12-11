@@ -11,5 +11,5 @@ const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 // Solo enlaces http(s) válidos; si falta el protocolo, se añade https://
 const safeUrl = u => { if (!u) return ''; u = String(u).trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
 const telHref = t => String(t || '').replace(/[^\d+]/g, '');
-// PENDIENTE: pon aquí el email de contacto real de la red (también en las páginas legales).
-const CONTACTO = 'contacto@[tu-dominio].es';
+// Email de contacto de la red (aparece en el panel y en las páginas legales).
+const CONTACTO = 'danirguezp47@gmail.com';
