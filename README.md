@@ -36,7 +36,7 @@ Directorio público de fisioterapeutas especializados en dolor orofacial en Espa
 
 ## Día a día
 
-**Invitar a alguien:** en `admin.html`, añade su nombre y email. Después, envíale la dirección de `panel.html`: entra con ese email, recibe un enlace y se le crea automáticamente una ficha en estado `pendiente`.
+**Invitar a alguien:** en `admin.html`, añade su nombre y email. Después, envíale la dirección de `panel.html`: entra con ese email, recibe un código de 6 cifras por email (o un enlace) y se le crea automáticamente una ficha en estado `pendiente`.
 
 **Verificar:** entra en `admin.html`, comprueba el nº de colegiado en la ventanilla única de su colegio y pulsa *Verificar*.
 

@@ -37,9 +37,13 @@ textarea{min-height:90px}
 <main>
 <section id="login">
   <h2>Acceso para profesionales</h2>
-  <p>La red funciona <b>solo por invitación</b>. Escribe el email con el que te invitamos y te enviaremos un enlace para entrar, sin contraseña.</p>
+  <p>La red funciona <b>solo por invitación</b>. Escribe el email con el que te invitamos y te enviaremos un <b>código de acceso</b>, sin contraseña.</p>
   <form id="lf"><label for="em">Email</label><input id="em" type="email" required autocomplete="email">
-  <p><button class="btn fill">Enviarme el enlace</button></p></form>
+  <p><button class="btn fill">Enviarme el código</button></p></form>
+  <form id="cf" class="hide"><label for="cod">Código que te hemos enviado por email</label>
+  <input id="cod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required placeholder="123456" style="font-size:1.4rem;letter-spacing:.3em;max-width:220px">
+  <p><button class="btn fill">Entrar</button> <button type="button" class="link" id="otro" style="margin-left:12px">Usar otro email</button></p>
+  <p class="note">También puedes pulsar el botón del email. Si lo abres en el móvil y no entra, usa mejor el código.</p></form>
   <p id="lm" class="note" aria-live="polite"></p>
 </section>
 

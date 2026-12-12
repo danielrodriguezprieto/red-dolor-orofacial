@@ -30,12 +30,20 @@ $('#lf').addEventListener('submit', async e => {
   e.preventDefault();
   const b = e.submitter; b.disabled = true;
   const {error} = await db.auth.signInWithOtp({email: $('#em').value.trim(), options: {emailRedirectTo: location.origin + location.pathname}});
+  b.disabled = false;
+  if (error && error.status === 429) { $('#lm').textContent = 'Has pedido demasiados códigos. Espera unos minutos e inténtalo de nuevo.'; return; }
   // Mismo mensaje exista o no el email, para no revelar quién es miembro.
-  $('#lm').textContent = error && error.status === 429
-    ? 'Has pedido demasiados enlaces. Espera unos minutos e inténtalo de nuevo.'
-    : 'Si tu email está en la lista de invitados, recibirás un enlace en unos minutos. Revisa también la carpeta de spam.';
-  setTimeout(() => b.disabled = false, 30000);
+  $('#lm').textContent = 'Si tu email está en la lista de invitados, recibirás un código en unos minutos. Revisa también la carpeta de spam.';
+  $('#lf').classList.add('hide'); $('#cf').classList.remove('hide'); $('#cod').focus();
 });
+$('#cf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = e.submitter; b.disabled = true;
+  const {error} = await db.auth.verifyOtp({email: $('#em').value.trim(), token: $('#cod').value.replace(/\D/g, ''), type: 'email'});
+  b.disabled = false;
+  if (error) $('#lm').textContent = /expired|invalid/i.test(error.message) ? 'El código no es correcto o ha caducado. Revísalo o pide uno nuevo.' : 'No se ha podido entrar: ' + error.message;
+});
+$('#otro').addEventListener('click', () => { $('#cf').classList.add('hide'); $('#lf').classList.remove('hide'); $('#lm').textContent = ''; $('#cod').value = ''; });
 $('#out').addEventListener('click', async () => { await db.auth.signOut(); location.replace(location.pathname); });
 db.auth.onAuthStateChange((ev, s) => { if (s?.user && !started) { uid = s.user.id; start(); } });
 
