@@ -12,8 +12,8 @@ Es gratis y tú decides qué datos se publican (puedes mostrar solo la ciudad).
 
 Para entrar:
 1. Abre https://red-dolor-orofacial.danirguezp47.workers.dev/panel.html
-2. Escribe tu email (**[el email con el que te he invitado]**) y pulsa «Enviarme el enlace».
-3. Abre el enlace que te llega (mira también en spam) y completa tu ficha con tu nº de colegiado.
+2. Escribe tu email (**[el email con el que te he invitado]**) y pulsa «Enviarme el código».
+3. Te llega un email con un código de 6 cifras (mira también en spam). Escríbelo en la misma página y completa tu ficha con tu nº de colegiado.
 
 Cuando la completes, verifico tu colegiación y apareces en el directorio. ¡Cualquier duda, me dices!
 

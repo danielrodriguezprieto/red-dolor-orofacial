@@ -85,8 +85,8 @@ begin
     || '<p style="font-size:16px;line-height:1.5">Te invitamos a formar parte de la <b>Red de Profesionales Especialistas en Dolor Orofacial</b>, un directorio de fisioterapeutas especializados en ATM, bruxismo y dolor orofacial para que los pacientes nos encuentren y para derivarnos casos entre compañeros.</p>'
     || '<p style="font-size:16px;line-height:1.5">Es gratis y tú decides qué datos se publican.</p>'
     || '<p style="font-size:16px;line-height:1.5"><b>Cómo entrar:</b></p><ol style="font-size:16px;line-height:1.6">'
-    || '<li>Pulsa el botón de abajo.</li><li>Escribe este email: <b>' || public.html_esc(new.email) || '</b> y pulsa «Enviarme el enlace».</li>'
-    || '<li>Abre el enlace que te llegará (mira también en spam) y completa tu ficha con tu nº de colegiado.</li></ol>'
+    || '<li>Pulsa el botón de abajo.</li><li>Escribe este email: <b>' || public.html_esc(new.email) || '</b> y pulsa «Enviarme el código».</li>'
+    || '<li>Te llegará un email con un código de 6 cifras (mira también en spam). Escríbelo en la misma página y completa tu ficha con tu nº de colegiado.</li></ol>'
     || '<p style="margin:24px 0"><a href="' || c.url_web || '/panel.html" style="display:inline-block;padding:12px 22px;background:#1d6b75;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold">Entrar en la red</a></p>'
     || '<p style="font-size:14px;color:#5d7074">Cuando completes tu ficha, verificaremos tu colegiación y aparecerás en el directorio. Si tienes cualquier duda, responde a este email.</p>');
   return new;
